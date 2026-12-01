@@ -82,6 +82,10 @@ export interface Command_PlaySong {
      * @generated from protobuf field: proto.models.GameplayParameters gameplay_parameters = 1
      */
     gameplayParameters?: GameplayParameters;
+    /**
+     * @generated from protobuf field: int32 countdown_ms = 2
+     */
+    countdownMs: number; // 0 starts normally, anything else pauses the player with a countdown before starting
 }
 /**
  * @generated from protobuf message proto.packets.Command.ModifyGameplay
@@ -252,11 +256,13 @@ export const Command = new Command$Type();
 class Command_PlaySong$Type extends MessageType<Command_PlaySong> {
     constructor() {
         super("proto.packets.Command.PlaySong", [
-            { no: 1, name: "gameplay_parameters", kind: "message", T: () => GameplayParameters }
+            { no: 1, name: "gameplay_parameters", kind: "message", T: () => GameplayParameters },
+            { no: 2, name: "countdown_ms", kind: "scalar", T: 5 /*ScalarType.INT32*/ }
         ]);
     }
     create(value?: PartialMessage<Command_PlaySong>): Command_PlaySong {
         const message = globalThis.Object.create((this.messagePrototype!));
+        message.countdownMs = 0;
         if (value !== undefined)
             reflectionMergePartial<Command_PlaySong>(this, message, value);
         return message;
@@ -268,6 +274,9 @@ class Command_PlaySong$Type extends MessageType<Command_PlaySong> {
             switch (fieldNo) {
                 case /* proto.models.GameplayParameters gameplay_parameters */ 1:
                     message.gameplayParameters = GameplayParameters.internalBinaryRead(reader, reader.uint32(), options, message.gameplayParameters);
+                    break;
+                case /* int32 countdown_ms */ 2:
+                    message.countdownMs = reader.int32();
                     break;
                 default:
                     let u = options.readUnknownField;
@@ -284,6 +293,9 @@ class Command_PlaySong$Type extends MessageType<Command_PlaySong> {
         /* proto.models.GameplayParameters gameplay_parameters = 1; */
         if (message.gameplayParameters)
             GameplayParameters.internalBinaryWrite(message.gameplayParameters, writer.tag(1, WireType.LengthDelimited).fork(), options).join();
+        /* int32 countdown_ms = 2; */
+        if (message.countdownMs !== 0)
+            writer.tag(2, WireType.Varint).int32(message.countdownMs);
         let u = options.writeUnknownFields;
         if (u !== false)
             (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);

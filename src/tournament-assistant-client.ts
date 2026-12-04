@@ -376,8 +376,7 @@ export class TAClient extends CustomEventEmitter<TAClientEvents> {
   }
 
   // --- Commands --- //
-  // countdownMs of 0 starts the song normally, anything else shows a countdown on the player's screen before starting
-  public playSong = (tournamentId: string, gameplayParameters: GameplayParameters, userIds: string[], countdownMs: number = 0) => {
+  public playSong = (tournamentId: string, gameplayParameters: GameplayParameters, userIds: string[]) => {
     this.sendCommand({
       tournamentId,
       forwardTo: userIds,
@@ -385,7 +384,6 @@ export class TAClient extends CustomEventEmitter<TAClientEvents> {
         oneofKind: "playSong",
         playSong: {
           gameplayParameters,
-          countdownMs,
         },
       },
     });

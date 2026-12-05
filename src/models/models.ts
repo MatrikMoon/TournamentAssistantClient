@@ -320,6 +320,10 @@ export interface GameplayParameters {
      * @generated from protobuf field: int32 target = 11
      */
     target: number; // Qualifiers only
+    /**
+     * @generated from protobuf field: int32 countdown_ms = 12
+     */
+    countdownMs: number; // Matches only. 0 starts normally, anything else pauses the player with a countdown before starting
 }
 /**
  * @generated from protobuf message proto.models.Map
@@ -1553,7 +1557,8 @@ class GameplayParameters$Type extends MessageType<GameplayParameters> {
             { no: 8, name: "disable_scoresaber_submission", kind: "scalar", T: 8 /*ScalarType.BOOL*/ },
             { no: 9, name: "disable_custom_notes_on_stream", kind: "scalar", T: 8 /*ScalarType.BOOL*/ },
             { no: 10, name: "use_sync", kind: "scalar", T: 8 /*ScalarType.BOOL*/ },
-            { no: 11, name: "target", kind: "scalar", T: 5 /*ScalarType.INT32*/ }
+            { no: 11, name: "target", kind: "scalar", T: 5 /*ScalarType.INT32*/ },
+            { no: 12, name: "countdown_ms", kind: "scalar", T: 5 /*ScalarType.INT32*/ }
         ]);
     }
     create(value?: PartialMessage<GameplayParameters>): GameplayParameters {
@@ -1566,6 +1571,7 @@ class GameplayParameters$Type extends MessageType<GameplayParameters> {
         message.disableCustomNotesOnStream = false;
         message.useSync = false;
         message.target = 0;
+        message.countdownMs = 0;
         if (value !== undefined)
             reflectionMergePartial<GameplayParameters>(this, message, value);
         return message;
@@ -1607,6 +1613,9 @@ class GameplayParameters$Type extends MessageType<GameplayParameters> {
                     break;
                 case /* int32 target */ 11:
                     message.target = reader.int32();
+                    break;
+                case /* int32 countdown_ms */ 12:
+                    message.countdownMs = reader.int32();
                     break;
                 default:
                     let u = options.readUnknownField;
@@ -1653,6 +1662,9 @@ class GameplayParameters$Type extends MessageType<GameplayParameters> {
         /* int32 target = 11; */
         if (message.target !== 0)
             writer.tag(11, WireType.Varint).int32(message.target);
+        /* int32 countdown_ms = 12; */
+        if (message.countdownMs !== 0)
+            writer.tag(12, WireType.Varint).int32(message.countdownMs);
         let u = options.writeUnknownFields;
         if (u !== false)
             (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
